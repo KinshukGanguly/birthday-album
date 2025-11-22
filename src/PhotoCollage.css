@@ -1,0 +1,158 @@
+/* Page background */
+.album-container {
+  padding: 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #d8e8ff);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header */
+.album-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.album-header h1 {
+  font-size: 42px;
+  color: #111;
+  margin-bottom: 8px;
+  animation: fadeSlideDown 0.8s ease-out;
+}
+
+.album-header p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* Photo card */
+.photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.photo-card:hover {
+  transform: scale(1.04);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+}
+
+.lightbox-content {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  max-width: 700px;
+  width: 90%;
+  animation: fadeZoom 0.4s ease;
+  position: relative;
+  text-align: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 65vh;
+  border-radius: 12px;
+}
+
+.nav button {
+  margin: 15px 10px;
+  padding: 8px 16px;
+  border: none;
+  background: #4a4aff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nav button:hover {
+  background: #3333ff;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #444;
+  font-size: 14px;
+}
+
+/* Animations */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
